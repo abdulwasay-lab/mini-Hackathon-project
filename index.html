@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Battle Duel AI ⚔️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="game">
+    <header class="top">
+      <h1>⚔️ Battle Duel vs AI 🤖</h1>
+      <div class="score-cards">
+        <div class="pill"><div>Wins</div><div class="n" id="wins">0</div></div>
+        <div class="pill"><div>Losses</div><div class="n" id="losses">0</div></div>
+        <div class="pill"><div>Draws</div><div class="n" id="draws">0</div></div>
+      </div>
+    </header>
+
+    <section class="health-bars">
+      <div class="bar">
+        <div class="label">You ❤️</div>
+        <div class="hp player"><span id="playerHp"></span></div>
+      </div>
+      <div class="bar">
+        <div class="label">AI 🤖</div>
+        <div class="hp ai"><span id="aiHp"></span></div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <button class="btn" data-move="attack">⚔️ Attack</button>
+      <button class="btn" data-move="defend">🛡️ Defend</button>
+      <button class="btn" data-move="heal">❤️ Heal</button>
+      <button class="btn ghost" id="resetAll" title="Reset scores & learning">Reset Stats</button>
+    </section>
+
+    <div id="status" class="status">Choose your move!</div>
+    <div class="log" id="log"></div>
+    <footer class="footer">Tip: The AI adapts to your habits across rounds and sessions.</footer>
+  </div>
+
+  <!-- Sounds -->
+  <audio id="attackSound" src="https://actions.google.com/sounds/v1/impacts/metal_clank.ogg"></audio>
+  <audio id="healSound" src="https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg"></audio>
+  <audio id="defendSound" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

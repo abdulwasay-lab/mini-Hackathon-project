@@ -1,0 +1,52 @@
+*{box-sizing:border-box}
+:root{
+  --bg1:#0f0c29; --bg2:#302b63; --bg3:#24243e;
+  --panel: rgba(255,255,255,.08);
+  --glass: blur(14px);
+  --accent1:#00e0ff; --accent2:#00ff8c;
+  --good:#00ff8c; --bad:#ff5a5a; --warn:#ffd25a;
+  --text:#ffffff; --muted:#c9c9ff;
+}
+html,body{height:100%}
+body{
+  margin:0; color:var(--text);
+  font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  background: radial-gradient(1200px 800px at 10% -10%, rgba(0,224,255,.12), transparent 55%),
+              radial-gradient(1000px 700px at 120% 120%, rgba(0,255,140,.12), transparent 55%),
+              linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+  display:flex; align-items:center; justify-content:center; padding:28px;
+}
+.game{
+  width:min(920px, 96vw);
+  background: var(--panel);
+  backdrop-filter: var(--glass);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:24px; padding:24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+.top{ display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap}
+h1{ margin:0; font-size: clamp(22px, 3.6vw, 36px); color:var(--accent1); text-shadow:0 0 10px rgba(0,224,255,.7) }
+.score-cards{ display:flex; gap:10px }
+.pill{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); padding:8px 12px; border-radius:14px; text-align:center; min-width:90px }
+.pill .n{ font-size:22px; font-weight:800 }
+
+.health-bars{ display:grid; grid-template-columns: 1fr 1fr; gap:18px; margin:18px 0 6px }
+.bar .label{ margin-bottom:8px; color:var(--muted); font-weight:600 }
+.hp{ height:22px; border-radius:999px; overflow:hidden; background:#1b1b2f; border:1px solid rgba(255,255,255,.12) }
+.hp span{ display:block; height:100%; width:100%; transition: width .35s ease }
+.hp.player span{ background:linear-gradient(90deg,var(--accent2),var(--accent1)) }
+.hp.ai span{ background:linear-gradient(90deg,#ff5a5a,#ff4081) }
+
+.controls{ display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 10px }
+.btn{ flex:1; min-width:120px; padding:12px 16px; border:none; border-radius:14px; font-weight:700; cursor:pointer;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2)); color:#06141b; transition: transform .15s ease, box-shadow .25s ease }
+.btn:hover{ transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,224,255,.5) }
+.btn.ghost{ background:transparent; color:var(--text); border:1px dashed rgba(255,255,255,.28) }
+
+.status{ margin-top:4px; padding:12px; border-radius:14px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12) }
+.status.win{ background:rgba(0,255,140,.16); border-color: rgba(0,255,140,.45); color:var(--good) }
+.status.lose{ background:rgba(255,90,90,.16); border-color: rgba(255,90,90,.45); color:var(--bad) }
+.status.draw{ background:rgba(255,210,90,.16); border-color: rgba(255,210,90,.45); color:var(--warn) }
+
+.log{ background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:12px; margin-top:14px; height:200px; overflow:auto; font-size:.95rem }
+.footer{ margin-top:10px; color:var(--muted); font-size:.85rem }
